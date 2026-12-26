@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.json">
+<title>Stars Clubs</title>
+<style>
+body{font-family:sans-serif;background:#111;color:#fff;padding:16px}
+.post{background:#222;padding:14px;border-radius:14px;margin:12px 0}
+b{color:#ffd700}
+input,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:none;box-sizing:border-box}
+button{width:100%;padding:14px;border:none;border-radius:10px;background:#ffd700;font-weight:bold;font-size:16px}
+</style>
+</head>
+<body>
+<h1>⭐ Stars Clubs</h1>
+<input id="pseudo" placeholder="Ton pseudo">
+<textarea id="texte" placeholder="Écris ton post..."></textarea>
+<button onclick="publier()">Publier</button>
+<div id="posts">Chargement...</div>
+<script>
+const BASE="https://smjopehkxitgwxbyyjuf.supabase.co/rest/v1/posts";
+const KEY="sb_publishable_TOiwE0tWCo1wJN3q37bMbA_cDAa6fHl";
+const H={apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"};
+function charger(){
+fetch(BASE+"?select=*&order=created_at.desc",{headers:H})
+.then(r=>r.json())
+.then(data=>{
+document.getElementById("posts").innerHTML=data.map(p=>'<div class="post"><b>'+(p.pseudo||"Anonyme")+'</b><p>'+(p.texte||p.caption||"")+'</p></div>').join("");
+});
+}
+function publier(){
+const pseudo=document.getElementById("pseudo").value;
+const texte=document.getElementById("texte").value;
+if(!pseudo||!texte){alert("Écris ton pseudo et ton post");return;}
+fetch(BASE,{method:"POST",headers:H,body:JSON.stringify({pseudo:pseudo,texte:texte})})
+.then(r=>{if(r.ok){document.getElementById("texte").value="";charger();}else{alert("Erreur publication");}});
+}
+charger();
+</script>
+</body>
+</html>
