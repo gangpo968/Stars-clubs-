@@ -38,6 +38,7 @@ if(!pseudo||!texte){alert("Écris ton pseudo et ton post");return;}
 fetch(BASE,{method:"POST",headers:H,body:JSON.stringify({pseudo:pseudo,texte:texte})})
 .then(r=>{if(r.ok){document.getElementById("texte").value="";charger();}else{alert("Erreur publication");}});
 }
+setInterval(charger,5000);
 charger();
 </script>
 </body>
