@@ -18,9 +18,9 @@ button{width:100%;padding:14px;border:none;border-radius:10px;background:#ffd700
 <h1>⭐ Stars Clubs</h1>
 <input id="pseudo" placeholder="Ton pseudo">
 <textarea id="texte" placeholder="Écris ton post..."></textarea>
-<button onclick="publier()">Publier</button>
-<div id="posts">Chargement...</div>
-<script>
+<input type="file" id="photo" accept="image/*"><button onclick="publier()">Publier</button>
+<button onclick="publier()">Publier</button><div id="posts">Chargement...</div>
+<div id="posts"></div><script>
 const BASE="https://smjopehkxitgwxbyyjuf.supabase.co/rest/v1/posts";
 const KEY="sb_publishable_TOiwE0tWCo1wJN3q37bMbA_cDAa6fHl";
 const H={apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"};
@@ -39,7 +39,10 @@ fetch(BASE,{method:"POST",headers:H,body:JSON.stringify({pseudo:pseudo,texte:tex
 .then(r=>{if(r.ok){document.getElementById("texte").value="";charger();}else{alert("Erreur publication");}});
 }
 function supprimer(id){if(confirm("Supprimer ce post ?"))fetch(BASE+"?id=eq."+id,{method:"DELETE",headers:H}).then(charger);}setInterval(charger,5000);
-charger();
+function publier(){const pseudo=document.getElementById("pseudo").value;const texte=document.getElementById("texte").value;if(!pseudo||!texte){alert("Écris ton pseudo et ton message");return;}const f=document.getElementById("photo").files[0];const envoyer=photo=>fetch(BASE,{method:"POST",headers:H,body:JSON.stringify({pseudo:pseudo,texte:texte,photo:photo})}).then(r=>{if(r.ok){document.getElementById("texte").value="";document.getElementById("photo").value="";charger();}else alert("Erreur, réessaie");});if(!f)envoyer(null);else{const img=new Image();img.onload=()=>{const c=document.createElement("canvas");const s=Math.min(1,800/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);envoyer(c.toDataURL("image/jpeg",0.7));};img.src=URL.createObjectURL(f);}}
+function commenter(id){const pseudo=document.getElementById("pseudo").value;const texte=document.getElementById("c-"+id).value;if(!pseudo||!texte){alert("Écris ton pseudo en haut et ton commentaire");return;}fetch(BASE.replace("/posts","/commentaires"),{method:"POST",headers:H,body:JSON.stringify({post_id:id,pseudo:pseudo,texte:texte})}).then(charger);}
+function charger(){const old={};document.querySelectorAll("input[id^='c-']").forEach(i=>old[i.id]=i.value);Promise.all([fetch(BASE+"?select=*&order=created_at.desc",{headers:H}).then(r=>r.json()),fetch(BASE.replace("/posts","/commentaires")+"?select=*&order=created_at.asc",{headers:H}).then(r=>r.json())]).then(([data,coms])=>{document.getElementById("posts").innerHTML=data.map(p=>'<div class="post"><b>'+p.pseudo+'</b><p>'+p.texte+'</p>'+(p.photo?'<img src="'+p.photo+'" style="width:100%;border-radius:10px">':'')+'<br><button onclick="aimer(\''+p.id+'\','+(p.likes||0)+')">❤️ '+(p.likes||0)+'</button> <button onclick="supprimer(\''+p.id+'\')">🗑️</button><div>'+coms.filter(c=>c.post_id==p.id).map(c=>'<p>💬 <b>'+c.pseudo+'</b> '+c.texte+'</p>').join("")+'</div><input id="c-'+p.id+'" placeholder="Ton commentaire..."><button onclick="commenter(\''+p.id+'\')">💬 Envoyer</button></div>').join("");Object.keys(old).forEach(k=>{const e=document.getElementById(k);if(e)e.value=old[k];});});}
+charger();charger();
 </script>
 </body>
 </html>
