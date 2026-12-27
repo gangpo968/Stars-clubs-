@@ -28,7 +28,7 @@ function charger(){
 fetch(BASE+"?select=*&order=created_at.desc",{headers:H})
 .then(r=>r.json())
 .then(data=>{
-document.getElementById("posts").innerHTML=data.map(p=>'<div class="post"><b>'+(p.pseudo||"Anonyme")+'</b><p>'+(p.texte||p.caption||"")+'</p><button onclick="aimer(\''+p.id+'\','+(p.likes||0)+')">❤️ '+(p.likes||0)+'</button></div>').join("");
+document.getElementById("posts").innerHTML=data.map(p=>'<div class="post"><b>'+(p.pseudo||"Anonyme")+'</b><p>'+(p.texte||p.caption||"")+'</p><button onclick="aimer(\''+p.id+'\','+(p.likes||0)+')">❤️ '+(p.likes||0)+'</button> <button onclick="supprimer(\''+p.id+'\')">🗑️</button></div>').join("");
 });
 }function aimer(id,n){fetch(BASE+"?id=eq."+id,{method:"PATCH",headers:H,body:JSON.stringify({likes:n+1})}).then(()=>charger());}
 function publier(){
@@ -38,7 +38,7 @@ if(!pseudo||!texte){alert("Écris ton pseudo et ton post");return;}
 fetch(BASE,{method:"POST",headers:H,body:JSON.stringify({pseudo:pseudo,texte:texte})})
 .then(r=>{if(r.ok){document.getElementById("texte").value="";charger();}else{alert("Erreur publication");}});
 }
-setInterval(charger,5000);
+function supprimer(id){if(confirm("Supprimer ce post ?"))fetch(BASE+"?id=eq."+id,{method:"DELETE",headers:H}).then(charger);}setInterval(charger,5000);
 charger();
 </script>
 </body>
