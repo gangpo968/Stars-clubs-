@@ -123,3 +123,4 @@ document.getElementById("openConv").onclick=chargerMsg2;
 document.getElementById("sendMsg").onclick=function(){var dest=document.getElementById("dest2").value.trim();var t=document.getElementById("msgTxt2").value.trim();if(!dest||!t){alert("Pseudo et message");return}vraiFetch(BASE,{method:"POST",headers:H,body:JSON.stringify({pseudo:localStorage.getItem("pseudo"),texte:"[MSG:"+dest+"]"+t,photo:null})}).then(function(){document.getElementById("msgTxt2").value="";chargerMsg2()})};
 setInterval(function(){document.querySelectorAll("#posts>div").forEach(function(el){if(el.textContent.indexOf("[STORY]")>=0||el.textContent.indexOf("[MSG:")>=0)el.style.display="none"})},800);
 </script>
+<script>alert("TEST STARS")</script>
