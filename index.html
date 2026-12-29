@@ -367,4 +367,23 @@ st.appendChild(d);
 }
 document.body.insertBefore(st,document.body.firstChild);
 })();
+</script><script>
+(function(){
+function fix(){
+var els=document.querySelectorAll("button,a");
+for(var i=0;i<els.length;i++){
+if(els[i].textContent.indexOf("WhatsApp")>-1){
+var s=document.createElement("span");
+s.textContent="➤";
+s.style.cssText="color:#fff;font-size:26px;cursor:pointer;margin-left:14px";
+s.onclick=function(){
+window.open("https://wa.me/?text="+encodeURIComponent("Regarde ça sur Stars Clubs : "+location.href));
+};
+els[i].parentNode.replaceChild(s,els[i]);
+}
+}
+}
+fix();
+setInterval(fix,1000);
+})();
 </script>
