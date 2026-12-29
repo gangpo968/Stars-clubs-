@@ -454,4 +454,30 @@ divs[i].style.backgroundPosition="center";
 }
 }
 })();
+  </script><script>
+(function(){
+var items=[];
+var els=document.querySelectorAll("input,textarea,button");
+for(var i=0;i<els.length;i++){
+if(els[i].tagName!=="BUTTON"||els[i].textContent.trim()==="Publier")items.push(els[i]);
+}
+var all=document.querySelectorAll("*");
+for(var i=0;i<all.length;i++){
+if(all[i].children.length===0&&all[i].textContent.indexOf("Ta photo de profil")>-1)items.push(all[i]);
+}
+var planes=[];
+for(var i=0;i<all.length;i++){
+if(all[i].children.length===0&&all[i].textContent.trim()==="➤"&&!all[i].closest(".zzBot"))planes.push(all[i]);
+}
+if(planes[1])planes[1].style.display="none";
+function toggle(show){
+for(var i=0;i<items.length;i++)items[i].style.display=show?"":"none";
+}
+toggle(false);
+document.addEventListener("click",function(e){
+if(e.target.textContent.trim()==="+"){
+toggle(items[0].style.display==="none");
+}
+});
+})();
   </script>
