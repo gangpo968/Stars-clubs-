@@ -710,4 +710,56 @@ if(e.target.id==="zzX")viewer.style.display="none";
 },true);
 window.addEventListener("popstate",function(){viewer.style.display="none";});
 })();
-  </script>
+  </script><script>
+(function(){
+var prof=document.createElement("div");
+prof.style.cssText="position:fixed;inset:0;background:#000;color:#fff;z-index:2147483646;display:none;overflow:auto;font-family:sans-serif;padding-bottom:80px";
+document.body.appendChild(prof);
+function openProf(){
+var avatar=document.querySelector(".zzBot img");
+var src=avatar?avatar.src:"";
+var bio=localStorage.getItem("zzBio")||"Bienvenue sur STARS CLUBS ⭐";
+var imgs=document.querySelectorAll("img");
+var grid="";
+var seen={};
+for(var i=0;i<imgs.length;i++){
+var r=imgs[i].getBoundingClientRect();
+if(r.width>200&&imgs[i].src&&!seen[imgs[i].src]){
+seen[imgs[i].src]=1;
+grid+="<img src='"+imgs[i].src+"' style='width:100%;aspect-ratio:3/4;object-fit:cover'>";
+}
+}
+prof.innerHTML=
+"<div style='display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-size:22px'><span id='zzPBack'>←</span><b style='font-size:19px'>gang_po_officiel84 ▾</b><span>☰</span></div>"+
+"<div style='display:flex;align-items:center;gap:22px;padding:10px 16px'>"+
+"<div style='text-align:center'><div style='background:#222;border-radius:14px;padding:5px 10px;font-size:13px;color:#ccc;margin-bottom:-8px;position:relative'>Note...</div>"+
+"<img src='"+src+"' style='width:86px;height:86px;border-radius:50%;object-fit:cover;border:3px solid #333'></div>"+
+"<div style='flex:1'><b>Gang Pô</b><div style='display:flex;gap:26px;margin-top:10px;text-align:center'>"+
+"<div><b>3</b><br><span style='color:#aaa;font-size:13px'>publications</span></div>"+
+"<div><b>0</b><br><span style='color:#aaa;font-size:13px'>followers</span></div>"+
+"<div><b>0</b><br><span style='color:#aaa;font-size:13px'>suivi(e)s</span></div></div></div></div>"+
+"<div style='padding:4px 16px'>"+bio+"</div>"+
+"<div style='display:flex;gap:8px;padding:12px 16px'>"+
+"<button id='zzEdit' style='flex:1;background:#262626;color:#fff;border:0;border-radius:10px;padding:10px;font-weight:bold'>Modifier le profil</button>"+
+"<button id='zzShare' style='flex:1;background:#262626;color:#fff;border:0;border-radius:10px;padding:10px;font-weight:bold'>Partager le profil</button></div>"+
+"<div style='padding:6px 16px'><div style='width:64px;height:64px;border:1px solid #444;border-radius:50%;text-align:center;line-height:64px;font-size:30px'>+</div><div style='font-size:13px;margin-top:4px;width:64px;text-align:center'>Nouveau</div></div>"+
+"<div style='display:flex;justify-content:space-around;font-size:24px;padding:14px 0 8px;border-bottom:1px solid #333'><span>▦</span><span style='color:#777'>▶</span><span style='color:#777'>👤</span></div>"+
+"<div style='display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px'>"+grid+"</div>";
+prof.style.display="block";
+history.pushState({zz:1},"");
+}
+document.addEventListener("click",function(e){
+if(e.target.closest&&e.target.closest(".zzBot")&&e.target.tagName==="IMG"){
+e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+openProf();
+}
+if(e.target.id==="zzPBack")prof.style.display="none";
+if(e.target.id==="zzEdit"){
+var b=prompt("Ta bio :",localStorage.getItem("zzBio")||"Bienvenue sur STARS CLUBS ⭐");
+if(b){localStorage.setItem("zzBio",b);openProf();}
+}
+if(e.target.id==="zzShare")alert("Lien de ton profil : https://gangpo968.github.io/Stars-clubs-/");
+},true);
+window.addEventListener("popstate",function(){prof.style.display="none";});
+})();
+ </script>
