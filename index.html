@@ -405,4 +405,35 @@ splash.style.cssText="position:fixed;inset:0;background:#000;z-index:99999;displ
 document.body.appendChild(splash);
 setTimeout(function(){splash.remove();},2000);
 })();
-</script>
+</script><script>
+(function(){
+var all=document.querySelectorAll("*");
+for(var i=0;i<all.length;i++){
+if(all[i].children.length===0&&all[i].textContent.trim()==="STARS CLUBS")all[i].style.display="none";
+}
+var avatar=document.querySelector(".zzBot img");
+var divs=document.querySelectorAll("div");
+for(var i=0;i<divs.length;i++){
+if(divs[i].textContent.trim()==="V"&&avatar){
+divs[i].textContent="";
+divs[i].style.backgroundImage="url("+avatar.src+")";
+divs[i].style.backgroundSize="cover";
+divs[i].style.backgroundPosition="center";
+}
+}
+var btns=document.querySelectorAll("button");
+var form=null;
+for(var i=0;i<btns.length;i++){
+if(btns[i].textContent.trim()==="Publier"){
+form=btns[i].parentNode;
+while(form&&!form.querySelector("textarea"))form=form.parentNode;
+}
+}
+if(form)form.style.display="none";
+document.addEventListener("click",function(e){
+if(e.target.textContent.trim()==="+"&&form){
+form.style.display=form.style.display==="none"?"block":"none";
+}
+});
+})();
+  </script>
