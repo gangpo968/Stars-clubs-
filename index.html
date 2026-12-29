@@ -348,4 +348,23 @@ s[4].innerHTML='<span style="display:inline-block;width:28px;height:28px;line-he
 }
 }
 })();
+</script><script>
+(function(){
+var top=document.createElement("div");
+top.innerHTML='<div style="display:flex;align-items:center;gap:8px"><span style="background:#f5c518;color:#000;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px">★</span><b style="color:#fff;font-size:22px">Stars Clubs</b></div><div style="display:flex;align-items:center;gap:14px"><span style="color:#fff;font-size:26px">➤</span><span id="zzPlus" style="background:#f5c518;color:#000;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:bold">+</span></div>';
+top.style.cssText="position:fixed;top:0;left:0;right:0;height:60px;background:#000;display:flex;align-items:center;justify-content:space-between;padding:0 14px;z-index:9998;box-sizing:border-box";
+document.body.appendChild(top);
+
+var names=["Vous","Aïssata","Moussa","Fatou","Amadou"];
+var colors=["#888","#c96","#369","#c69","#693"];
+var st=document.createElement("div");
+st.style.cssText="display:flex;gap:16px;overflow-x:auto;padding:74px 14px 12px;background:#000";
+for(var i=0;i<names.length;i++){
+var d=document.createElement("div");
+d.style.cssText="text-align:center;color:#fff;font-size:13px;flex:none";
+d.innerHTML='<div style="width:62px;height:62px;border-radius:50%;border:3px solid #f5c518;background:'+colors[i]+';display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;margin-bottom:5px">'+names[i][0]+'</div>'+names[i];
+st.appendChild(d);
+}
+document.body.insertBefore(st,document.body.firstChild);
+})();
 </script>
