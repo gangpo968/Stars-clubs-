@@ -575,4 +575,32 @@ if(!document.body.contains(heart))document.body.appendChild(heart);
 heart.style.display="block";
 },500);
 })();
+  </script><script>
+(function(){
+var heart=document.createElement("div");
+heart.textContent="♥";
+heart.style.cssText="position:fixed;top:5px;right:60px;width:44px;height:44px;line-height:44px;text-align:center;color:#fff;font-size:30px;z-index:2147483647;cursor:pointer";
+document.body.appendChild(heart);
+var panel=document.createElement("div");
+panel.style.cssText="position:fixed;inset:0;background:#000;color:#fff;z-index:2147483646;display:none;padding:20px;font-family:sans-serif";
+document.body.appendChild(panel);
+function openPanel(title,text){
+panel.innerHTML="<div id='zzClose' style='font-size:26px'>←</div><h2>"+title+"</h2><p style='color:#aaa'>"+text+"</p>";
+panel.style.display="block";
+}
+document.addEventListener("click",function(e){
+var t=e.target.textContent.trim();
+if(e.target===heart)openPanel("Notifications","Aucune notification pour le moment. Les likes et commentaires apparaîtront ici.");
+if(e.target.id==="zzClose")panel.style.display="none";
+if(e.target.className==="zzOpt2"){
+var file=document.querySelector("input[type=file]");
+if(t.indexOf("Publication")>-1||t.indexOf("Reel")>-1||t.indexOf("Story")>-1){
+if(file)file.click();
+}
+if(t.indexOf("la une")>-1)openPanel("À la une","Choisis une story à garder sur ton profil, comme sur Instagram.");
+if(t.indexOf("En direct")>-1)openPanel("En direct","Ton live apparaîtra ici. La caméra arrive dans la prochaine étape.");
+if(t.indexOf("Canal")>-1)openPanel("Canal","Crée ton canal pour envoyer des messages à tes abonnés.");
+}
+},true);
+})();
   </script>
