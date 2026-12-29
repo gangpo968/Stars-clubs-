@@ -152,4 +152,25 @@ if(bot[2])bot[2].onclick=focusPost;
 if(bot[3])bot[3].onclick=msg;
 if(bot[4])bot[4].onclick=function(){goTop();var i=document.querySelector("input");if(i)setTimeout(function(){i.focus();},500);};
 })();
+</script><script>
+(function(){
+var p=document.createElement("div");
+p.style.cssText="display:none;position:fixed;inset:0;background:#111;color:#fff;z-index:10000;padding:70px 16px 90px;overflow:auto";
+p.innerHTML="<h2 style='color:#ffd700'>Messages</h2><div id=zzMsgs></div><div style='position:fixed;bottom:70px;left:10px;right:10px;display:flex;gap:8px'><input id=zzIn placeholder='Écris un message...' style='flex:1;padding:12px;border-radius:20px;border:none'><button id=zzSend style='background:#ffd700;border:none;padding:12px 18px;border-radius:20px;font-weight:bold'>Envoyer</button></div><button id=zzClose style='position:fixed;top:65px;right:16px;background:#333;color:#fff;border:none;padding:8px 14px;border-radius:20px'>Fermer</button>";
+document.body.appendChild(p);
+var box=p.querySelector("#zzMsgs");
+function load(){box.innerHTML=localStorage.getItem("zzMsgs")||"<p>Aucun message. Écris le premier !</p>";}
+function open(){load();p.style.display="block";}
+p.querySelector("#zzClose").onclick=function(){p.style.display="none";};
+p.querySelector("#zzSend").onclick=function(){
+var i=p.querySelector("#zzIn");if(!i.value.trim())return;
+var old=localStorage.getItem("zzMsgs")||"";
+old+="<p style='background:#222;padding:10px;border-radius:12px'>"+i.value+"</p>";
+localStorage.setItem("zzMsgs",old);i.value="";load();
+};
+var top=document.querySelectorAll(".zzTop span");
+var bot=document.querySelectorAll(".zzBot span");
+if(top[2])top[2].onclick=open;
+if(bot[3])bot[3].onclick=open;
+})();
 </script>
