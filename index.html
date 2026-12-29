@@ -523,4 +523,17 @@ if(t==="♡"||t==="♥")notif.style.display="block";
 if(e.target.id==="zzBack")notif.style.display="none";
 });
 })();
+  </script><script>
+(function(){
+setInterval(function(){
+var b=document.querySelectorAll("button");
+for(var i=0;i<b.length;i++){
+if(b[i].textContent.indexOf("Installer")>-1)b[i].style.display="none";
+}
+},500);
+var heart=document.createElement("div");
+heart.textContent="♡";
+heart.style.cssText="position:fixed;top:6px;right:58px;color:#fff;font-size:30px;z-index:9997;cursor:pointer";
+document.body.appendChild(heart);
+})();
   </script>
