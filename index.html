@@ -225,4 +225,25 @@ window.addEventListener("popstate",function(){p.style.display="none";});
 var c=document.querySelector("#zzClose");
 if(c)c.onclick=function(){history.back();};
 })();
-</script>
+</script><script>
+(function(){
+var bot=document.querySelectorAll(".zzBot span");
+if(bot.length<5)return;
+var ic=[
+"<svg width=28 height=28 viewBox='0 0 24 24' fill=none stroke=white stroke-width=2><path d='M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z'/></svg>",
+"<svg width=28 height=28 viewBox='0 0 24 24' fill=none stroke=white stroke-width=2><rect x=3 y=3 width=18 height=18 rx=5/><path d='M10 8l6 4-6 4z' fill=white/></svg>",
+"<svg width=28 height=28 viewBox='0 0 24 24' fill=none stroke=white stroke-width=2><path d='M22 2L11 13M22 2l-7 20-4-9-9-4z'/></svg>",
+"<svg width=28 height=28 viewBox='0 0 24 24' fill=none stroke=white stroke-width=2><circle cx=11 cy=11 r=7/><path d='M21 21l-4.3-4.3'/></svg>",
+"<svg width=28 height=28 viewBox='0 0 24 24' fill=none stroke=white stroke-width=2><circle cx=12 cy=12 r=10/><circle cx=12 cy=9 r=3.5/><path d='M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5'/></svg>"
+];
+for(var i=0;i<5;i++)bot[i].innerHTML=ic[i];
+bot[0].onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};
+bot[1].onclick=function(){var v=document.querySelector("video");if(v)v.scrollIntoView({behavior:"smooth"});else alert("Aucune vidéo pour le moment");};
+var box=document.querySelector("#zzMsgs");
+bot[2].onclick=function(){if(box){box.parentNode.style.display="block";history.pushState({zz:1},"","#messages");}};
+bot[3].onclick=function(){var q=prompt("Rechercher sur STARS CLUBS");if(q)alert("Recherche : "+q);};
+bot[4].onclick=function(){window.scrollTo({top:0,behavior:"smooth"});var inp=document.querySelector("input");if(inp)setTimeout(function(){inp.focus();},500);};
+var top=document.querySelectorAll(".zzTop span");
+if(top[2])top[2].innerHTML=ic[2];
+})();
+  </script>
