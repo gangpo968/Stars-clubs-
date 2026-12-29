@@ -656,4 +656,58 @@ if(s.position==="fixed"&&s.inset==="0px")divs[i].style.display="none";
 }
 });
 })();
+  </script><script>
+(function(){
+setInterval(function(){
+var o=document.querySelectorAll(".zzOpt2");
+for(var i=0;i<o.length;i++){
+if(o[i].textContent.indexOf("Publication")>-1)o[i].textContent="▦ Post";
+if(o[i].textContent.indexOf("Reel")>-1)o[i].textContent="▶ Réel";
+}
+},500);
+var postFile=document.createElement("input");
+postFile.type="file";postFile.accept="image/*,video/*";postFile.style.display="none";
+document.body.appendChild(postFile);
+postFile.onchange=function(){
+var f=postFile.files[0];if(!f)return;
+var r=new FileReader();
+r.onload=function(){
+var card=document.createElement("div");
+card.style.cssText="background:#111;color:#fff;border-radius:16px;margin:12px;padding:12px;font-family:sans-serif";
+card.innerHTML="<b style='color:#ffd700'>Gang Pô</b><div style='color:#888;font-size:13px'>À l'instant</div>"+
+"<img src='"+r.result+"' style='width:100%;border-radius:12px;margin-top:10px'>"+
+"<div style='font-size:24px;padding:8px 0'>♡ &nbsp;💬 &nbsp;➤</div><b>Gang Pô</b> Nouvelle publication 🔥";
+var all=document.querySelectorAll("*");
+for(var i=0;i<all.length;i++){
+if(all[i].children.length===0&&all[i].textContent.trim()==="Bathily boy"){
+var c=all[i];
+for(var j=0;j<4&&c.parentNode;j++)c=c.parentNode;
+c.parentNode.insertBefore(card,c);
+break;
+}
+}
+window.scrollTo(0,300);
+};
+r.readAsDataURL(f);
+};
+var viewer=document.createElement("div");
+viewer.style.cssText="position:fixed;inset:0;background:#000;z-index:2147483647;display:none;font-family:sans-serif";
+document.body.appendChild(viewer);
+document.addEventListener("click",function(e){
+var t=e.target.textContent.trim();
+if(t.indexOf("Post")>-1||t.indexOf("Réel")>-1){e.stopPropagation();postFile.click();}
+if(t==="Vous"||(e.target.style&&e.target.style.backgroundImage&&localStorage.getItem("zzStory")&&e.target.style.backgroundImage.indexOf("data:")>-1)){
+var s=localStorage.getItem("zzStory");
+if(s){
+viewer.innerHTML="<div style='height:3px;background:#444;margin:12px'><div style='height:3px;background:#fff;width:60%'></div></div>"+
+"<div style='color:#fff;padding:0 15px'><b>Gang Pô</b> <span style='color:#aaa'>à l'instant</span><span id='zzX' style='float:right;font-size:24px'>✕</span></div>"+
+"<img src='"+s+"' style='width:100%;margin-top:15px'>";
+viewer.style.display="block";
+history.pushState({zz:1},"");
+}
+}
+if(e.target.id==="zzX")viewer.style.display="none";
+},true);
+window.addEventListener("popstate",function(){viewer.style.display="none";});
+})();
   </script>
