@@ -202,4 +202,13 @@ b.style.setProperty("display","inline-block","important");
 b.style.setProperty("visibility","visible","important");
 }
 })();
+</script><script>
+(function(){
+var m=document.querySelector("meta[name=viewport]");
+if(!m){m=document.createElement("meta");m.name="viewport";document.head.appendChild(m);}
+m.content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no";
+var s=document.createElement("style");
+s.textContent="html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important;margin:0!important;box-sizing:border-box}body>*{max-width:100%!important;box-sizing:border-box}img,video{max-width:100%!important;height:auto}";
+document.head.appendChild(s);
+})();
 </script>
