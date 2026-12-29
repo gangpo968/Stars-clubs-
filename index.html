@@ -137,4 +137,19 @@ b.className="zzBot";
 b.innerHTML="<span>HOME</span><span>VIDEO</span><span>+</span><span>MSG</span><span>PROFIL</span>";
 document.body.appendChild(b);
 })();
+</script><script>
+(function(){
+var top=document.querySelectorAll(".zzTop span");
+var bot=document.querySelectorAll(".zzBot span");
+function goTop(){window.scrollTo({top:0,behavior:"smooth"});}
+function focusPost(){goTop();var t=document.querySelector("textarea");if(t)setTimeout(function(){t.focus();},500);}
+function msg(){alert("Messages : bientôt disponible sur STARS CLUBS");}
+if(top[0])top[0].onclick=focusPost;
+if(top[2])top[2].onclick=msg;
+if(bot[0])bot[0].onclick=goTop;
+if(bot[1])bot[1].onclick=function(){var v=document.querySelector("video");if(v)v.scrollIntoView({behavior:"smooth"});else alert("Aucune vidéo pour le moment");};
+if(bot[2])bot[2].onclick=focusPost;
+if(bot[3])bot[3].onclick=msg;
+if(bot[4])bot[4].onclick=function(){goTop();var i=document.querySelector("input");if(i)setTimeout(function(){i.focus();},500);};
+})();
 </script>
