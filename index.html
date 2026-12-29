@@ -603,4 +603,57 @@ if(t.indexOf("Canal")>-1)openPanel("Canal","Crée ton canal pour envoyer des mes
 }
 },true);
 })();
+  </script><script>
+(function(){
+setInterval(function(){
+var o=document.querySelectorAll(".zzOpt2");
+for(var i=0;i<o.length;i++){
+if(o[i].textContent.indexOf("Story")>-1)o[i].textContent="⊕ Storie";
+}
+},500);
+var storyFile=document.createElement("input");
+storyFile.type="file";storyFile.accept="image/*,video/*";storyFile.style.display="none";
+document.body.appendChild(storyFile);
+storyFile.onchange=function(){
+var f=storyFile.files[0];if(!f)return;
+var r=new FileReader();
+r.onload=function(){
+localStorage.setItem("zzStory",r.result);
+applyStory();
+alert("Story publiée broh 🔥");
+};
+r.readAsDataURL(f);
+};
+function applyStory(){
+var s=localStorage.getItem("zzStory");if(!s)return;
+var divs=document.querySelectorAll("div");
+for(var i=0;i<divs.length;i++){
+if(divs[i].textContent.trim()==="Vous"&&divs[i].previousElementSibling){
+divs[i].previousElementSibling.style.backgroundImage="url("+s+")";
+divs[i].previousElementSibling.style.backgroundSize="cover";
+}
+}
+}
+setTimeout(applyStory,800);
+var tabs=["Tout","Personnes que vous suivez","Commentaires","Professionnel","Followers en plus"];
+document.addEventListener("click",function(e){
+var t=e.target.textContent.trim();
+if(t.indexOf("Storie")>-1){e.stopPropagation();storyFile.click();}
+if(tabs.indexOf(t)>-1){
+var kids=e.target.parentNode.children;
+for(var i=0;i<kids.length;i++){kids[i].style.background="#222";kids[i].style.color="#fff";}
+e.target.style.background="#223";e.target.style.color="#6ea8ff";
+}
+if(t==="♥"||e.target.className==="zzOpt2"){
+history.pushState({zz:1},"");
+}
+},true);
+window.addEventListener("popstate",function(){
+var divs=document.querySelectorAll("div");
+for(var i=0;i<divs.length;i++){
+var s=divs[i].style;
+if(s.position==="fixed"&&s.inset==="0px")divs[i].style.display="none";
+}
+});
+})();
   </script>
