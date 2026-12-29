@@ -332,4 +332,20 @@ if(s[4]){s[4].textContent="👤";s[4].style.fontSize="24px";}
 var s=document.querySelectorAll(".zzBot span");
 if(s[1]){s[1].textContent="🎬";s[1].style.fontSize="24px";}
 })();
+</script><script>
+(function(){
+var s=document.querySelectorAll(".zzBot span");
+var icons=["⌂","▶","➤","⌕"];
+for(var i=0;i<4;i++){
+if(s[i]){s[i].textContent=icons[i];s[i].style.color="#fff";s[i].style.fontSize="28px";}
+}
+if(s[4]){
+var src=localStorage.getItem("zzAvatar")||localStorage.getItem("avatar")||localStorage.getItem("photo")||"";
+if(src){
+s[4].innerHTML='<img src="'+src+'" style="width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid #fff">';
+}else{
+s[4].innerHTML='<span style="display:inline-block;width:28px;height:28px;line-height:28px;border:2px solid #fff;border-radius:50%;color:#fff;font-size:16px">👤</span>';
+}
+}
+})();
 </script>
