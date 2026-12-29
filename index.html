@@ -436,4 +436,22 @@ form.style.display=form.style.display==="none"?"block":"none";
 }
 });
 })();
+  </script><script>
+(function(){
+document.body.style.display="block";
+var all=document.querySelectorAll("*");
+for(var i=0;i<all.length;i++){
+if(all[i].children.length===0&&all[i].textContent.trim()==="STARS CLUBS")all[i].style.display="none";
+}
+var avatar=document.querySelector(".zzBot img");
+var divs=document.querySelectorAll("div");
+for(var i=0;i<divs.length;i++){
+if(divs[i].textContent.trim()==="V"&&avatar){
+divs[i].textContent="";
+divs[i].style.backgroundImage="url("+avatar.src+")";
+divs[i].style.backgroundSize="cover";
+divs[i].style.backgroundPosition="center";
+}
+}
+})();
   </script>
