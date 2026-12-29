@@ -246,4 +246,24 @@ bot[4].onclick=function(){window.scrollTo({top:0,behavior:"smooth"});var inp=doc
 var top=document.querySelectorAll(".zzTop span");
 if(top[2])top[2].innerHTML=ic[2];
 })();
+  </script><script>
+(function(){
+var bot=document.querySelector(".zzBot");
+if(bot){
+bot.style.setProperty("display","flex","important");
+bot.style.setProperty("width","100%","important");
+bot.style.setProperty("box-sizing","border-box","important");
+var spans=bot.querySelectorAll("span");
+for(var i=0;i<spans.length;i++){
+spans[i].style.setProperty("flex","1","important");
+spans[i].style.setProperty("text-align","center","important");
+}
+}
+var nodes=document.body.childNodes;
+for(var j=nodes.length-1;j>=0;j--){
+if(nodes[j].nodeType==3 && nodes[j].textContent.indexOf("var")>-1){
+nodes[j].parentNode.removeChild(nodes[j]);
+}
+}
+})();
   </script>
