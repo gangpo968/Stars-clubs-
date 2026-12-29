@@ -386,4 +386,23 @@ els[i].parentNode.replaceChild(s,els[i]);
 fix();
 setInterval(fix,1000);
 })();
+</script><script>
+(function(){
+var fake=["Aïssata","Moussa","Fatou","Amadou"];
+var divs=document.querySelectorAll("div,h1,h2");
+for(var i=0;i<divs.length;i++){
+var t=divs[i].textContent.trim();
+if(t==="STARS CLUBS")divs[i].style.display="none";
+if(t.indexOf("Le club des stars")>-1&&t.length<120)divs[i].style.display="none";
+if((divs[i].tagName==="H1"||divs[i].tagName==="H2")&&t.indexOf("Stars Clubs")>-1)divs[i].style.display="none";
+for(var j=0;j<fake.length;j++){
+if(t.length<20&&t.indexOf(fake[j])>-1)divs[i].style.display="none";
+}
+}
+var splash=document.createElement("div");
+splash.innerHTML='<div style="font-size:80px">⭐</div><div style="color:#f5c518;font-size:34px;font-weight:bold">STARS CLUBS</div><div style="color:#fff">Le club des stars de Bamako 🇲🇱</div>';
+splash.style.cssText="position:fixed;inset:0;background:#000;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px";
+document.body.appendChild(splash);
+setTimeout(function(){splash.remove();},2000);
+})();
 </script>
