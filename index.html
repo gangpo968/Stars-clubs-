@@ -480,4 +480,25 @@ toggle(items[0].style.display==="none");
 }
 });
 })();
+  </script><script>
+(function(){
+var all=document.querySelectorAll("*");
+for(var i=0;i<all.length;i++){
+var t=all[i].textContent.trim();
+if(all[i].tagName==="BUTTON"&&(t.indexOf("Publier la vidéo")>-1||t.indexOf("Installer")>-1))all[i].style.display="none";
+if(all[i].children.length===0&&(t==="➤"||t==="✈️")&&!all[i].closest(".zzBot")){
+var r=all[i].getBoundingClientRect();
+if(r.top>120)all[i].style.display="none";
+}
+if(t==="Vous"&&all[i].parentNode&&all[i].parentNode.parentNode){
+all[i].parentNode.parentNode.style.paddingTop="5px";
+}
+}
+var avatar=document.querySelector(".zzBot img");
+var imgs=document.querySelectorAll("img");
+for(var i=0;i<imgs.length;i++){
+var r=imgs[i].getBoundingClientRect();
+if(avatar&&imgs[i].src===avatar.src&&r.top>150&&r.top<650&&r.width<110&&!imgs[i].closest(".zzBot"))imgs[i].style.display="none";
+}
+})();
   </script>
