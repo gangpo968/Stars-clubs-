@@ -853,4 +853,68 @@ openPhoto(gridImgs.indexOf(e.target.src));
 },true);
 window.addEventListener("popstate",function(){page.style.display="none";});
 })();
+  </script><script>
+(function(){
+setInterval(function(){
+var imgs=document.querySelectorAll("img");
+var big=null;
+for(var i=0;i<imgs.length;i++){
+var r=imgs[i].getBoundingClientRect();
+if(r.width>250)big=imgs[i].src;
+}
+for(var i=0;i<imgs.length;i++){
+var r=imgs[i].getBoundingClientRect();
+if(r.width===86&&r.height===86&&big&&imgs[i].src!==big)imgs[i].src=big;
+}
+var divs=document.querySelectorAll("div");
+for(var i=0;i<divs.length;i++){
+var t=divs[i].textContent.trim();
+if(t===(localStorage.getItem("zzNote")||"Note...")&&divs[i].children.length===0){
+divs[i].style.maxWidth="90px";
+divs[i].style.whiteSpace="nowrap";
+divs[i].style.overflow="hidden";
+divs[i].style.textOverflow="ellipsis";
+}
+}
+},600);
+var view=document.createElement("div");
+view.style.cssText="position:fixed;inset:0;background:#000;color:#fff;z-index:2147483647;display:none;font-family:sans-serif;padding:16px";
+document.body.appendChild(view);
+var list=[],idx=0;
+function open(i){
+idx=i;
+view.innerHTML="<div style='display:flex;justify-content:space-between;font-size:20px'><span id='zzVBack'>←</span><span>"+(i+1)+" / "+list.length+"</span><span></span></div>"+
+"<div style='padding:12px 0'><b style='color:#ffd700'>Gang Pô</b></div>"+
+"<div style='position:relative'><img src='"+list[i]+"' style='width:100%;border-radius:8px'>"+
+"<span id='zzPrev' style='position:absolute;left:6px;top:45%;background:rgba(0,0,0,.6);border-radius:50%;width:42px;height:42px;line-height:42px;text-align:center;font-size:26px'>‹</span>"+
+"<span id='zzNext' style='position:absolute;right:6px;top:45%;background:rgba(0,0,0,.6);border-radius:50%;width:42px;height:42px;line-height:42px;text-align:center;font-size:26px'>›</span></div>"+
+"<div style='font-size:26px;padding:12px 0'>♡ &nbsp;💬 &nbsp;➤</div><div style='color:#888'>Glisse à gauche ou à droite, ou touche les flèches</div>";
+view.style.display="block";
+}
+var sx=0;
+view.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;});
+view.addEventListener("touchend",function(e){
+var dx=e.changedTouches[0].clientX-sx;
+if(dx<-40&&idx<list.length-1)open(idx+1);
+if(dx>40&&idx>0)open(idx-1);
+});
+document.addEventListener("click",function(e){
+if(e.target.id==="zzVBack")view.style.display="none";
+if(e.target.id==="zzNext"&&idx<list.length-1)open(idx+1);
+if(e.target.id==="zzPrev"&&idx>0)open(idx-1);
+if(e.target.tagName==="IMG"){
+var r=e.target.getBoundingClientRect();
+if(r.width>80&&r.width<220&&r.height>100){
+var imgs=document.querySelectorAll("img");list=[];
+for(var i=0;i<imgs.length;i++){
+var q=imgs[i].getBoundingClientRect();
+if(q.width>250)list.push(imgs[i].src);
+}
+if(list.length===0)list=[e.target.src];
+setTimeout(function(){open(Math.max(0,list.indexOf(e.target.src)));},50);
+}
+}
+},true);
+window.addEventListener("popstate",function(){view.style.display="none";});
+})();
   </script>
