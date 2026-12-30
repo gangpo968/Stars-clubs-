@@ -1095,4 +1095,29 @@ if(!fixed)divs[i].style.display="none";
 }
 },200);
 })();
+  </script><script>
+(function(){
+history.pushState({zz:1},"");
+var last=0;
+document.addEventListener("click",function(){
+var now=Date.now();
+if(now-last>800){
+last=now;
+history.pushState({zz:1},"");
+}
+},true);
+window.addEventListener("popstate",function(){
+var divs=document.querySelectorAll("div");
+for(var i=0;i<divs.length;i++){
+var s=divs[i].style;
+if(divs[i].className==="zzBot")continue;
+if(s.position==="fixed"&&(s.inset==="0px"||s.bottom==="0px")&&s.top!=="5px"){
+divs[i].style.display="none";
+}
+}
+var bar=document.querySelector(".zzBot");
+if(bar)bar.style.display="flex";
+history.pushState({zz:1},"");
+});
+})();
   </script>
