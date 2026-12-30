@@ -1069,4 +1069,30 @@ bar.style.zIndex="99998";
 }
 },200);
 })();
+  </script><script>
+(function(){
+setInterval(function(){
+var bar=document.querySelector(".zzBot");
+if(bar&&bar.textContent.indexOf("Aucune publication")>-1){
+var s=localStorage.getItem("zzStory")||"";
+bar.innerHTML="<span style='font-size:28px'>⌂</span>"+
+"<span style='font-size:26px'>🔍</span>"+
+"<span style='font-size:34px'>+</span>"+
+"<span style='font-size:26px'>▶</span>"+
+"<img src='"+s+"' style='width:34px;height:34px;border-radius:50%;object-fit:cover;background:#333'>";
+bar.style.cssText="position:fixed;bottom:0;left:0;right:0;background:#000;color:#fff;display:flex;justify-content:space-around;align-items:center;padding:10px 0;z-index:99998;border-top:1px solid #222";
+}
+var divs=document.querySelectorAll("div");
+for(var i=0;i<divs.length;i++){
+if(divs[i].children.length===0&&divs[i].textContent.indexOf("Aucune publication")>-1){
+var p=divs[i].parentNode,fixed=false;
+while(p&&p!==document.body){
+if(p.style&&p.style.position==="fixed"&&p.className!=="zzBot")fixed=true;
+p=p.parentNode;
+}
+if(!fixed)divs[i].style.display="none";
+}
+}
+},200);
+})();
   </script>
