@@ -917,4 +917,68 @@ setTimeout(function(){open(Math.max(0,list.indexOf(e.target.src)));},50);
 },true);
 window.addEventListener("popstate",function(){view.style.display="none";});
 })();
+  </script><script>
+(function(){
+function myPosts(){
+try{return JSON.parse(localStorage.getItem("zzMyPosts")||"[]")}catch(e){return[]}
+}
+setInterval(function(){
+var o=document.querySelectorAll(".zzOpt2");
+for(var i=0;i<o.length;i++){
+if(o[i].textContent.indexOf("Post")>-1)o[i].textContent="▦ Publier";
+}
+var posts=myPosts();
+var all=document.querySelectorAll("*");
+for(var i=0;i<all.length;i++){
+if(all[i].children.length===0&&all[i].textContent.trim()==="publications"){
+var num=all[i].parentNode.querySelector("b");
+if(num)num.textContent=posts.length;
+}
+if(all[i].style&&all[i].style.display==="grid"){
+var html=posts.map(function(p){return "<img src='"+p+"' style='width:100%;aspect-ratio:3/4;object-fit:cover'>"}).join("");
+if(!html)html="<div style='grid-column:1/4;text-align:center;color:#888;padding:40px 20px'>Aucune publication pour le moment.<br>Appuie sur + puis Publier pour ajouter ta première photo 📸</div>";
+if(all[i].getAttribute("data-zz")!==String(posts.length)){
+all[i].setAttribute("data-zz",posts.length);
+all[i].innerHTML=html;
+}
+}
+}
+var imgs=document.querySelectorAll("img");
+for(var i=0;i<imgs.length;i++){
+var r=imgs[i].getBoundingClientRect();
+if(r.width===86&&r.height===86){
+var s=localStorage.getItem("zzStory");
+if(s)imgs[i].src=s;
+}
+}
+},600);
+var file=document.createElement("input");
+file.type="file";file.accept="image/*";file.style.display="none";
+document.body.appendChild(file);
+file.onchange=function(){
+var f=file.files[0];if(!f)return;
+var r=new FileReader();
+r.onload=function(){
+var img=new Image();
+img.onload=function(){
+var c=document.createElement("canvas");
+var scale=Math.min(1,800/img.width);
+c.width=img.width*scale;c.height=img.height*scale;
+c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+var posts=myPosts();
+posts.unshift(c.toDataURL("image/jpeg",0.7));
+try{localStorage.setItem("zzMyPosts",JSON.stringify(posts));}catch(e){}
+alert("Publication ajoutée à ton profil 🔥");
+};
+img.src=r.result;
+};
+r.readAsDataURL(f);
+};
+document.addEventListener("click",function(e){
+if(e.target.textContent.trim().indexOf("Publier")>-1&&e.target.className==="zzOpt2"){
+e.stopPropagation();e.stopImmediatePropagation();
+file.click();
+}
+},true);
+})();
   </script>
