@@ -981,4 +981,36 @@ file.click();
 }
 },true);
 })();
+  </script><script>
+(function(){
+function myPosts(){
+try{return JSON.parse(localStorage.getItem("zzMyPosts")||"[]")}catch(e){return[]}
+}
+setInterval(function(){
+var posts=myPosts();
+var all=document.querySelectorAll("*");
+for(var i=0;i<all.length;i++){
+if(all[i].style&&all[i].style.display==="grid"){
+var box=all[i];
+var inProfile=false;
+var p=box;
+for(var j=0;j<6&&p;j++){
+if(p.textContent&&p.textContent.indexOf("Modifier le profil")>-1)inProfile=true;
+p=p.parentNode;
+}
+if(!inProfile){
+box.setAttribute("data-zz",posts.length);
+if(box.textContent.indexOf("Aucune publication")>-1)box.innerHTML="";
+}else{
+var html=posts.map(function(x){return "<img src='"+x+"' style='width:100%;aspect-ratio:3/4;object-fit:cover'>"}).join("");
+if(!html)html="<div style='grid-column:1/4;text-align:center;color:#888;padding:40px 20px'>Aucune publication pour le moment.<br>Appuie sur + puis Publier 📸</div>";
+if(box.getAttribute("data-zz2")!==String(posts.length)){
+box.setAttribute("data-zz2",posts.length);
+box.innerHTML=html;
+}
+}
+}
+}
+},100);
+})();
   </script>
