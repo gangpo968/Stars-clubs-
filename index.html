@@ -1013,4 +1013,44 @@ box.innerHTML=html;
 }
 },100);
 })();
+  </script><script>
+(function(){
+function myPosts(){
+try{return JSON.parse(localStorage.getItem("zzMyPosts")||"[]")}catch(e){return[]}
+}
+setInterval(function(){
+var posts=myPosts();
+var all=document.querySelectorAll("*");
+for(var i=0;i<all.length;i++){
+if(all[i].style&&all[i].style.display==="grid"){
+var box=all[i];
+var inProfile=false;
+var p=box.parentNode;
+while(p&&p!==document.body){
+if(p.style&&p.style.position==="fixed")inProfile=true;
+p=p.parentNode;
+}
+if(!inProfile){
+box.setAttribute("data-zz",posts.length);
+if(box.textContent.indexOf("Aucune publication")>-1){
+box.innerHTML="";
+box.style.display="none";
+}
+}
+}
+}
+var divs=document.querySelectorAll("div");
+for(var i=0;i<divs.length;i++){
+if(divs[i].children.length===0&&divs[i].textContent.indexOf("Aucune publication")>-1){
+var p=divs[i].parentNode;
+var fixed=false;
+while(p&&p!==document.body){
+if(p.style&&p.style.position==="fixed")fixed=true;
+p=p.parentNode;
+}
+if(!fixed)divs[i].style.display="none";
+}
+}
+},100);
+})();
   </script>
