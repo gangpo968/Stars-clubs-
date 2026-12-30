@@ -762,4 +762,95 @@ if(e.target.id==="zzShare")alert("Lien de ton profil : https://gangpo968.github.
 },true);
 window.addEventListener("popstate",function(){prof.style.display="none";});
 })();
- </script>
+ </script><script>
+(function(){
+setInterval(function(){
+var e=document.getElementById("zzEdit");if(e)e.id="zzEdit2";
+var s=document.getElementById("zzShare");if(s)s.id="zzShare2";
+var n=localStorage.getItem("zzNote");
+var divs=document.querySelectorAll("div");
+for(var i=0;i<divs.length;i++){
+if(divs[i].textContent.trim()==="Note..."&&n)divs[i].textContent=n;
+}
+},600);
+var page=document.createElement("div");
+page.style.cssText="position:fixed;inset:0;background:#000;color:#fff;z-index:2147483647;display:none;overflow:auto;font-family:sans-serif;padding:16px";
+document.body.appendChild(page);
+function show(html){page.innerHTML="<div id='zzPgBack' style='font-size:26px'>←</div>"+html;page.style.display="block";history.pushState({zz:1},"");}
+var people=["Bathily boy","Aminata Diarra","Moussa Traoré","Fatoumata Keïta","Ibrahim Sangaré"];
+function listPeople(title){
+show("<h2>"+title+"</h2>"+people.map(function(p){
+return "<div style='display:flex;align-items:center;gap:12px;padding:12px 0'><div style='width:48px;height:48px;border-radius:50%;background:#333;text-align:center;line-height:48px;font-size:22px'>👤</div><div style='flex:1'><b>"+p+"</b><br><span style='color:#888'>Stars Clubs</span></div><button class='zzFollow' style='background:#0095f6;color:#fff;border:0;border-radius:9px;padding:8px 18px;font-weight:bold'>Suivre</button></div>";
+}).join(""));
+}
+var gridImgs=[],idx=0;
+function openPhoto(i){
+idx=i;
+show("<div style='color:#888'>"+(i+1)+" / "+gridImgs.length+" &nbsp;← glisse →</div>"+
+"<div style='padding:10px 0'><b style='color:#ffd700'>Gang Pô</b></div>"+
+"<img id='zzBig' src='"+gridImgs[i]+"' style='width:100%;border-radius:8px'>"+
+"<div style='font-size:26px;padding:12px 0'>♡ &nbsp;💬 &nbsp;➤</div>");
+}
+var startX=0;
+page.addEventListener("touchstart",function(e){startX=e.touches[0].clientX;});
+page.addEventListener("touchend",function(e){
+if(!document.getElementById("zzBig"))return;
+var dx=e.changedTouches[0].clientX-startX;
+if(dx<-50&&idx<gridImgs.length-1)openPhoto(idx+1);
+if(dx>50&&idx>0)openPhoto(idx-1);
+});
+document.addEventListener("click",function(e){
+var t=e.target.textContent.trim();
+if(e.target.id==="zzPgBack")page.style.display="none";
+if(e.target.className==="zzFollow"){
+var on=e.target.textContent==="Suivre";
+e.target.textContent=on?"Suivi(e)":"Suivre";
+e.target.style.background=on?"#333":"#0095f6";
+}
+if(t==="followers"||t==="0"&&e.target.parentNode.textContent.indexOf("followers")>-1)listPeople("Followers");
+if(t==="suivi(e)s"||t==="0"&&e.target.parentNode.textContent.indexOf("suivi")>-1)listPeople("Suivi(e)s");
+if(t.indexOf("Note")===0){
+show("<h2>Ta note</h2><input id='zzNoteIn' maxlength='60' placeholder='Écris ta note...' style='width:100%;box-sizing:border-box;background:#222;color:#fff;border:0;border-radius:12px;padding:14px;font-size:17px'>"+
+"<button id='zzNoteOk' style='width:100%;background:#0095f6;color:#fff;border:0;border-radius:12px;padding:14px;margin-top:14px;font-weight:bold;font-size:16px'>Publier la note</button>");
+}
+if(e.target.id==="zzNoteOk"){
+localStorage.setItem("zzNote",document.getElementById("zzNoteIn").value||"Note...");
+page.style.display="none";
+}
+if(e.target.id==="zzEdit2"){
+show("<h2>Modifier le profil</h2>"+
+"<label style='color:#888'>Nom</label><input id='zzName' value='Gang Pô' style='width:100%;box-sizing:border-box;background:#222;color:#fff;border:0;border-radius:12px;padding:14px;margin:6px 0 16px;font-size:17px'>"+
+"<label style='color:#888'>Nom d'utilisateur</label><input id='zzUser' value='gang_po_officiel84' style='width:100%;box-sizing:border-box;background:#222;color:#fff;border:0;border-radius:12px;padding:14px;margin:6px 0 16px;font-size:17px'>"+
+"<label style='color:#888'>Bio</label><textarea id='zzBioIn' style='width:100%;box-sizing:border-box;background:#222;color:#fff;border:0;border-radius:12px;padding:14px;margin:6px 0 16px;font-size:17px'>"+(localStorage.getItem("zzBio")||"Bienvenue sur STARS CLUBS ⭐")+"</textarea>"+
+"<button id='zzSaveProf' style='width:100%;background:#0095f6;color:#fff;border:0;border-radius:12px;padding:14px;font-weight:bold;font-size:16px'>Enregistrer</button>");
+}
+if(e.target.id==="zzSaveProf"){
+localStorage.setItem("zzBio",document.getElementById("zzBioIn").value);
+alert("Profil enregistré ✅");
+location.reload();
+}
+if(e.target.id==="zzShare2"){
+var link="https://gangpo968.github.io/Stars-clubs-/";
+if(navigator.share){navigator.share({title:"Gang Pô sur STARS CLUBS",text:"Regarde mon profil STARS CLUBS ⭐",url:link});}
+else{
+show("<h2>Partager le profil</h2>"+
+"<a href='https://wa.me/?text="+encodeURIComponent(link)+"' style='display:block;color:#fff;text-decoration:none;padding:16px 0;font-size:18px'>🟢 WhatsApp</a>"+
+"<a href='https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(link)+"' style='display:block;color:#fff;text-decoration:none;padding:16px 0;font-size:18px'>🔵 Facebook</a>"+
+"<a href='sms:?body="+encodeURIComponent(link)+"' style='display:block;color:#fff;text-decoration:none;padding:16px 0;font-size:18px'>💬 Messages</a>");
+}
+}
+if(e.target.tagName==="IMG"){
+var r=e.target.getBoundingClientRect();
+if(r.width>80&&r.width<220&&r.height>100){
+var imgs=document.querySelectorAll("img");gridImgs=[];
+for(var i=0;i<imgs.length;i++){
+var q=imgs[i].getBoundingClientRect();
+if(q.width>80&&q.width<220&&q.height>100)gridImgs.push(imgs[i].src);
+}
+openPhoto(gridImgs.indexOf(e.target.src));
+}
+}
+},true);
+window.addEventListener("popstate",function(){page.style.display="none";});
+})();
+  </script>
